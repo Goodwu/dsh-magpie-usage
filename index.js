@@ -5,7 +5,7 @@
  * 性能与健壮性：
  * 1. 10s 内存 TTL 缓存 + 并发请求合并 (In-flight Promise de-duplication)。
  * 2. 失败智能指数退避 (Backoff)，避免 Magpie 网关离线时的高频空轮询。
- * 3. 严格超时控制 (AbortSignal.timeout 3000ms)，杜绝阻塞 Node 事件循环。
+ * 3. 严格超时控制 (AbortSignal.timeout 15000ms)，杜绝阻塞 Node 事件循环。
  */
 
 export const name = 'dsh-magpie-usage';
@@ -45,7 +45,7 @@ async function getMagpieQuotas(force = false) {
   inflightQuotas = (async () => {
     try {
       const res = await fetch(`${MAGPIE_BASE}/v1/magpie/quotas`, {
-        signal: AbortSignal.timeout(3000),
+        signal: AbortSignal.timeout(15_000),
       });
       if (!res.ok) {
         throw new Error(`Magpie 响应码: ${res.status}`);
@@ -100,7 +100,7 @@ async function getLastRoute(reqModel) {
     url.searchParams.set('agent', 'dsh');
     url.searchParams.set('limit', '100');
     const res = await fetch(url, {
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(15_000),
     });
     if (!res.ok) {
       throw new Error(`Magpie 请求日志响应码: ${res.status}`);
