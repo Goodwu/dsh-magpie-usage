@@ -1449,6 +1449,8 @@ window.__ModuleLoader__.load({
             flexDirection: 'column',
             gap: '12px',
             overflowY: 'auto',
+            // contain：弹层滚到边界或内容不足 maxHeight 时，滚轮不得链给背后对话窗口
+            overscrollBehavior: 'contain',
             color: theme.textPrimary,
             boxSizing: 'border-box',
           },
@@ -1596,6 +1598,7 @@ window.__ModuleLoader__.load({
               gap: '10px',
               maxHeight: '340px',
               overflowY: 'auto',
+              overscrollBehavior: 'contain',
             },
           },
             sortedCards.length === 0 ? h('div', {
